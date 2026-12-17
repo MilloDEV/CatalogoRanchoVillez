@@ -451,7 +451,7 @@ page = f"""<!DOCTYPE html>
 <meta property="og:site_name" content="{esc(site['brand'])}">
 <meta property="og:locale" content="es_CR">
 <meta property="og:url" content="{esc(site.get('site_url',''))}">
-<meta property="og:title" content="{esc(site['brand'])} · Catálogo 2026">
+<meta property="og:title" content="{esc(site['brand'])} · Catálogo">
 <meta property="og:description" content="{esc(site['tagline'])}. Mirá el catálogo y pedí por WhatsApp.">
 <meta property="og:image" content="{esc(site.get('site_url',''))}assets/img/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -459,7 +459,7 @@ page = f"""<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo de {esc(site['brand'])} sobre un atardecer de rancho">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(site['brand'])} · Catálogo 2026">
+<meta name="twitter:title" content="{esc(site['brand'])} · Catálogo">
 <meta name="twitter:description" content="{esc(site['tagline'])}">
 <meta name="twitter:image" content="{esc(site.get('site_url',''))}assets/img/og.jpg">
 <link rel="preload" href="assets/fonts/rye-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
