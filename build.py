@@ -89,14 +89,18 @@ def card(item, cat_name=""):
     opts = "".join(f"<li>{esc(o)}</li>" for o in opts_list)
     opts = f'<ul class="opts">{opts}</ul>' if opts else ""
     who = f'<span class="who">{esc(item["who"])}</span>' if item.get("who") else ""
-    msg = f"Hola {site['brand']}, me interesa: {full_name}"
+    encargo = item.get("stock") == "encargo"
+    msg = f"Hola {site['brand']}, quiero encargar: {full_name}" if encargo else f"Hola {site['brand']}, me interesa: {full_name}"
     if opts_list:
         msg += " – " + ", ".join(opts_list)
+    if encargo:
+        msg += " (por encargo)"
     focus = f' style="--focus:{esc(item["focus"])}"' if item.get("focus") else ""
     if imgs:
         n = len(imgs)
         count = f'<span class="count">{ICON_CAM}{n}</span>' if n > 1 else ""
-        photo = (f'<span class="photo"{focus}><img src="{esc(imgs[0])}" alt="{esc(full_name)}" loading="lazy">{count}</span>')
+        stamp = '<span class="stamp">Agotado<small>Por encargo</small></span>' if encargo else ""
+        photo = (f'<span class="photo{" enc" if encargo else ""}"{focus}><img src="{esc(imgs[0])}" alt="{esc(full_name)}" loading="lazy">{stamp}{count}</span>')
         thumbs = "".join(
             f'<li><img src="{esc(i)}" alt="" loading="lazy"></li>' for i in imgs[1:5]
         )
@@ -110,7 +114,7 @@ def card(item, cat_name=""):
         label = esc(full_name)
     who_f = item.get("who") or "Unisex"
     brand_f = item.get("brand") if item.get("brand") in POPULAR else "Otras"
-    hay = norm(" ".join([item["name"], item.get("brand", ""), who_f, cat_name, item.get("desc", ""), " ".join(o for o in opts_list if " cm" not in o.lower())]))
+    hay = norm(" ".join([item["name"], item.get("brand", ""), who_f, cat_name, item.get("desc", ""), "agotado encargo" if encargo else "", " ".join(o for o in opts_list if " cm" not in o.lower())]))
     return f"""
       <article class="card"{data_imgs} data-who="{esc(who_f)}" data-brand="{esc(brand_f)}" data-q="{esc(hay)}">
         <i class="nail"></i>{badge}
@@ -123,7 +127,7 @@ def card(item, cat_name=""):
         {opts}
         {thumbs}
         <div class="foot">{money(item.get('price'))}
-          <a class="btn-order" href="{wa_link(msg)}" target="_blank" rel="noopener">{ICON_CHAT}Pedir</a>
+          <a class="btn-order" href="{wa_link(msg)}" target="_blank" rel="noopener">{ICON_CHAT}{"Encargar" if encargo else "Pedir"}</a>
         </div>
       </article>"""
 

@@ -157,6 +157,9 @@ a{color:inherit}
 .count{position:absolute;right:6px;bottom:6px;display:inline-flex;align-items:center;gap:5px;padding:5px 8px 4px;border-radius:3px;font:600 .72rem/1 var(--cond);letter-spacing:.1em;color:var(--cream);background:rgba(10,5,2,.78);border:1px solid rgba(201,160,80,.5)}
 .i-cam{width:1.15em;height:1.15em;fill:currentColor}
 .who{font:500 .66rem/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--rust);padding:3px 3px 0}
+.photo.enc img{filter:grayscale(.6) brightness(.82)}
+.stamp{position:absolute;z-index:2;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-9deg);white-space:nowrap;text-align:center;padding:8px 16px 7px;font:700 1.05rem/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:#f6dcc0;background:rgba(122,28,12,.92);border:2px solid #f6dcc0;border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.6)}
+.stamp small{display:block;margin-top:5px;font:600 .62rem/1 var(--cond);letter-spacing:.2em}
 .thumbs{display:none}
 .photo.ph{display:grid;place-items:center;color:rgba(232,137,43,.62)}
 .photo.ph svg{width:72%;margin-top:-6%;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
