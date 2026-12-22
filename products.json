@@ -295,10 +295,11 @@
    "items": [
     {
      "id": "gorra-camuflaje-bandera-usa-unisex",
+        "stock": "encargo",
      "name": "Gorra Camuflaje Bandera USA",
      "who": "Unisex",
      "desc": "Bandera USA en relieve, malla transpirable y calidad premium.",
-     "price": 18500,
+     "price": null,
      "options": [
       "Camuflaje",
       "Malla transpirable"
