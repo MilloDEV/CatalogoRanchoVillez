@@ -240,17 +240,25 @@ def combo_card(c):
         was = f'<s class="was">{esc(site["currency"])}{fmt(regular)}</s>'
         save = f'<p class="save">Ahorrás {esc(site["currency"])}{fmt(diff)}</p>'
         badge = f'<span class="badge">Ahorrás {esc(site["currency"])}{fmt(diff)}</span>'
-    msg = f"Hola {site['brand']}, me interesa el combo: {c['name']} ({' + '.join(names)})"
+    encargo = c.get("stock") == "encargo"
+    msg = f"Hola {site['brand']}, quiero encargar el combo: {c['name']} ({' + '.join(names)}) (por encargo)" if encargo else f"Hola {site['brand']}, me interesa el combo: {c['name']} ({' + '.join(names)})"
+    stamp = '<b class="stamp">Agotado<small>Por encargo</small></b>' if encargo else ""
+    if encargo:
+        was = save = ""
+        price_html = '<span class="price ask">Consultar precio</span>'
+        badge = f'<span class="badge">{esc(c.get("tag") or "Combo")}</span>'
+    else:
+        price_html = money(price) if price is not None else '<span class="price ask">Precio especial de combo</span>'
     return f"""
-      <article class="combo">
+      <article class="combo{" enc" if encargo else ""}">
         <i class="nail"></i>{badge}
-        <div class="collage n{n}">{cells}</div>
+        <div class="collage n{n}">{cells}{stamp}</div>
         <div class="combo-body">
           <h3>{esc(c['name'])}</h3>
           <p class="desc">{esc(c.get('desc', ''))}</p>
           <ul class="incl">{incl}</ul>
-          <div class="foot"><div class="pbox">{was}{money(price) if price is not None else '<span class="price ask">Precio especial de combo</span>'}{save}</div>
-            <a class="btn-order" href="{wa_link(msg)}" target="_blank" rel="noopener">{ICON_CHAT}Pedir combo</a></div>
+          <div class="foot"><div class="pbox">{was}{price_html}{save}</div>
+            <a class="btn-order" href="{wa_link(msg)}" target="_blank" rel="noopener">{ICON_CHAT}{"Encargar combo" if encargo else "Pedir combo"}</a></div>
         </div>
       </article>"""
 

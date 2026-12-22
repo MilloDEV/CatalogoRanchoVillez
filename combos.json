@@ -16,6 +16,7 @@
     },
     {
       "id": "combo-patrulla-gris",
+      "stock": "encargo",
       "tag": "Para él",
       "name": "Patrulla Gris",
       "desc": "Camisa de sarga gris y gorra camuflaje con bandera: look sobrio, de los que van a todo.",
