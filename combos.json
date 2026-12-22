@@ -15,18 +15,6 @@
       "price": null
     },
     {
-      "id": "combo-patrulla-gris",
-      "stock": "encargo",
-      "tag": "Para él",
-      "name": "Patrulla Gris",
-      "desc": "Camisa de sarga gris y gorra camuflaje con bandera: look sobrio, de los que van a todo.",
-      "items": [
-        "camisa-ariat-team-logo-hombre",
-        "gorra-camuflaje-bandera-usa-unisex"
-      ],
-      "price": null
-    },
-    {
       "id": "combo-pata-de-toro",
       "tag": "Para él",
       "name": "Pata de Toro",
@@ -38,17 +26,6 @@
       "price": null
     },
     {
-      "id": "combo-jinete-conectado",
-      "tag": "Para todos",
-      "name": "Jinete Conectado",
-      "desc": "Faja con caballo al galope y porta-teléfono de cuero: el celular siempre a mano.",
-      "items": [
-        "faja-hebilla-de-caballo-mujer",
-        "porta-telefono-rustico"
-      ],
-      "price": null
-    },
-    {
       "id": "combo-match-vino-tinto",
       "tag": "Pareja",
       "name": "Match Vino Tinto",
@@ -56,6 +33,17 @@
       "items": [
         "camisa-wrangler-manga-larga-hombre",
         "camisa-wrangler-manga-larga-mujer"
+      ],
+      "price": null
+    },
+    {
+      "id": "combo-jinete-conectado",
+      "tag": "Para todos",
+      "name": "Jinete Conectado",
+      "desc": "Faja con caballo al galope y porta-teléfono de cuero: el celular siempre a mano.",
+      "items": [
+        "faja-hebilla-de-caballo-mujer",
+        "porta-telefono-rustico"
       ],
       "price": null
     }
