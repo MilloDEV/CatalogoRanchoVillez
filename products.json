@@ -175,10 +175,11 @@
    "items": [
     {
      "id": "botas-de-trabajo-ariat-rebar-flex-hombre",
+        "stock": "apartado",
      "name": "Botas de Trabajo Ariat Rebar Flex",
      "who": "Hombre",
      "desc": "Bota de trabajo estilo western, modelo Venttek Incognito.",
-     "price": 115000,
+     "price": null,
      "options": [
       "Talla 9.5 (42–43)"
      ],

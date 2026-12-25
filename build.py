@@ -89,7 +89,8 @@ def card(item, cat_name=""):
     opts = "".join(f"<li>{esc(o)}</li>" for o in opts_list)
     opts = f'<ul class="opts">{opts}</ul>' if opts else ""
     who = f'<span class="who">{esc(item["who"])}</span>' if item.get("who") else ""
-    encargo = item.get("stock") == "encargo"
+    encargo = item.get("stock") in ("encargo", "apartado")
+    apartado = item.get("stock") == "apartado"
     msg = f"Hola {site['brand']}, quiero encargar: {full_name}" if encargo else f"Hola {site['brand']}, me interesa: {full_name}"
     if opts_list:
         msg += " – " + ", ".join(opts_list)
@@ -99,7 +100,7 @@ def card(item, cat_name=""):
     if imgs:
         n = len(imgs)
         count = f'<span class="count">{ICON_CAM}{n}</span>' if n > 1 else ""
-        stamp = '<span class="stamp">Agotado<small>Por encargo</small></span>' if encargo else ""
+        stamp = (f'<span class="stamp">{"Apartadas" if apartado else "Agotado"}<small>{"Solo por encargo" if apartado else "Por encargo"}</small></span>' if encargo else "")
         photo = (f'<span class="photo{" enc" if encargo else ""}"{focus}><img src="{esc(imgs[0])}" alt="{esc(full_name)}" loading="lazy">{stamp}{count}</span>')
         thumbs = "".join(
             f'<li><img src="{esc(i)}" alt="" loading="lazy"></li>' for i in imgs[1:5]
